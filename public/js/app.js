@@ -180,6 +180,81 @@
     });
   });
 
+  // ── 4b. Credentials Filter Tabs & Lightbox Modal ──────────────────────────
+  document.querySelectorAll('[data-cred-filter-group]').forEach(group => {
+    const scope = group.closest('section') || document;
+    const cards = [...scope.querySelectorAll('[data-cred-category]')];
+    const buttons = [...group.querySelectorAll('[data-cred-filter]')];
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.credFilter;
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        cards.forEach(card => {
+          card.hidden = cat !== 'all' && card.dataset.credCategory !== cat;
+        });
+      });
+    });
+  });
+
+  const certModal = document.getElementById('certModal');
+  const certImg = document.getElementById('certModalImg');
+  const certIssuer = document.getElementById('certModalIssuer');
+  const certTitle = document.getElementById('certModalTitle');
+  const certMeta = document.getElementById('certModalMeta');
+  const certSummary = document.getElementById('certModalSummary');
+  const certVerify = document.getElementById('certModalVerify');
+  let lastCertTrigger = null;
+
+  const closeCertModal = () => {
+    if (!certModal) return;
+    certModal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastCertTrigger) lastCertTrigger.focus();
+  };
+
+  const openCertModal = trigger => {
+    if (!certModal || !trigger) return;
+    lastCertTrigger = trigger;
+    if (certImg) {
+      certImg.src = trigger.dataset.certImage || '';
+      certImg.alt = trigger.dataset.certTitle || 'Verified credential';
+    }
+    if (certIssuer) certIssuer.textContent = trigger.dataset.certIssuer || '';
+    if (certTitle) certTitle.textContent = trigger.dataset.certTitle || '';
+    if (certMeta) certMeta.textContent = [trigger.dataset.certDate, trigger.dataset.certId].filter(Boolean).join(' · ');
+    if (certSummary) certSummary.textContent = trigger.dataset.certSummary || '';
+    if (certVerify) {
+      const url = trigger.dataset.certVerify || '';
+      certVerify.hidden = !url;
+      if (url) certVerify.href = url;
+    }
+    certModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    const closeBtn = certModal.querySelector('.cert-modal-close');
+    if (closeBtn) closeBtn.focus();
+  };
+
+  document.querySelectorAll('[data-open-cert]').forEach(btn => {
+    btn.addEventListener('click', () => openCertModal(btn));
+  });
+
+  document.querySelectorAll('[data-jump-cred]').forEach(link => {
+    link.addEventListener('click', () => {
+      const targetId = link.dataset.jumpCred;
+      const cardBtn = document.querySelector(`[data-cred-id="${targetId}"] [data-open-cert]`);
+      if (cardBtn) {
+        setTimeout(() => openCertModal(cardBtn), 260);
+      }
+    });
+  });
+
+  if (certModal) {
+    certModal.querySelectorAll('[data-close-cert]').forEach(el => el.addEventListener('click', closeCertModal));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !certModal.hidden) closeCertModal();
+    });
+  }
+
   // ── 5. Interactive Process Tabs ───────────────────────────────────────────
   document.querySelectorAll('[data-process-story]').forEach(story => {
     const tabs = [...story.querySelectorAll('[data-step]')];

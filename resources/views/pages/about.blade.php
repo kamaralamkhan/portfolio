@@ -63,5 +63,6 @@
     </div>
   </section>
 
+  <x-credentials-section />
   <x-cta-band />
 @endsection

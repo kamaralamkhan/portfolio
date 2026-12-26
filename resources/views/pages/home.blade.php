@@ -95,7 +95,33 @@
     </div>
   </section>
 
-  {{-- 2. DISCIPLINE BAND --}}
+  {{-- 2. HIGH-AUTHORITY BELOW-HERO CREDENTIALS & AI TRUST RIBBON --}}
+  <section class="container authority-strip reveal" aria-label="Verified certifications and AI engineering credentials">
+    <div class="authority-head">
+      <div>
+        <span class="authority-eyebrow">Verified Credentials &amp; AI Authority</span>
+        <h2>Backed by IIT NPTEL, IBM, HackerRank 5★ &amp; shipped AI systems.</h2>
+      </div>
+      <a href="#credentials" class="text-link">View all {{ count(config('credentials_data.certificates')) }} credentials <x-icon name="arrow-right" /></a>
+    </div>
+
+    <div class="authority-grid">
+      @foreach(config('credentials_data.authority_badges') as $badge)
+        <a href="#credentials" class="authority-pill" data-jump-cred="{{ $badge['target'] }}">
+          <span class="authority-thumb">
+            <img src="{{ asset($badge['image']) }}" alt="{{ $badge['issuer'] }} — {{ $badge['title'] }}" width="72" height="54" loading="eager">
+          </span>
+          <span class="authority-copy">
+            <strong>{{ $badge['issuer'] }}</strong>
+            <span>{{ $badge['title'] }}</span>
+            <small>{{ $badge['meta'] }}</small>
+          </span>
+        </a>
+      @endforeach
+    </div>
+  </section>
+
+  {{-- 3. DISCIPLINE BAND --}}
   <div class="discipline-band">
     <span>High-converting websites</span>
     <span class="band-plus" aria-hidden="true">+</span>
@@ -434,7 +460,10 @@
     </div>
   </section>
 
-  {{-- 12. AUTHENTIC TESTIMONIALS --}}
+  {{-- 12. VERIFIED CERTIFICATES, BADGES & AI-ERA AUTHORITY --}}
+  <x-credentials-section />
+
+  {{-- 13. AUTHENTIC TESTIMONIALS --}}
   <section class="section section-alt" id="testimonials" aria-labelledby="testimonials-heading">
     <div class="container">
       <div class="section-heading reveal">
