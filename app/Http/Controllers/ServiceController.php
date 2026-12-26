@@ -14,8 +14,8 @@ class ServiceController extends Controller
         $services = config('services_data');
         $site = config('site');
 
-        $title = 'Digital Agency Services — Web, SaaS, AI Automation & SEO | NeuraCraft';
-        $description = 'Explore NeuraCraft services: Laravel & Next.js web development, multi-portal SaaS platforms, Python & Telegram automation, technical SEO, Meta ads, and design systems.';
+        $title = 'Website Development & Custom Software Services | NeuraCraft';
+        $description = 'Website development, custom business software, SaaS portals, AI automation, and technical SEO built for speed and leads. Get a free audit.';
 
         SEOMeta::setTitle($title);
         SEOMeta::setDescription($description);
@@ -23,12 +23,15 @@ class ServiceController extends Controller
 
         OpenGraph::setTitle($title);
         OpenGraph::setDescription($description);
+        OpenGraph::setType('website');
         OpenGraph::setUrl(route('services'));
         OpenGraph::setSiteName($site['name']);
+        OpenGraph::addImage(asset('images/projects/cxdynamiq.webp'));
 
         TwitterCard::setType('summary_large_image');
         TwitterCard::setTitle($title);
         TwitterCard::setDescription($description);
+        TwitterCard::setImage(asset('images/projects/cxdynamiq.webp'));
 
         JsonLd::setType('CollectionPage');
         JsonLd::setTitle('NeuraCraft Services');
@@ -58,12 +61,15 @@ class ServiceController extends Controller
 
         OpenGraph::setTitle($title);
         OpenGraph::setDescription($description);
+        OpenGraph::setType('website');
         OpenGraph::setUrl(route('service.show', $slug));
         OpenGraph::setSiteName($site['name']);
+        OpenGraph::addImage(asset('images/projects/cxdynamiq.webp'));
 
         TwitterCard::setType('summary_large_image');
         TwitterCard::setTitle($title);
         TwitterCard::setDescription($description);
+        TwitterCard::setImage(asset('images/projects/cxdynamiq.webp'));
 
         JsonLd::setType('Service');
         JsonLd::setTitle($service['title']);

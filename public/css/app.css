@@ -276,7 +276,7 @@ p { color: var(--color-muted); }
   justify-content: space-between;
 }
 .mega-intro .section-label { color: color-mix(in srgb, #fff 78%, transparent); margin-bottom: 10px; }
-.mega-intro h2 { color: #fff; font-size: 24px; margin-bottom: 18px; }
+.mega-intro .mega-title { font-family: var(--font-heading); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; color: #fff; font-size: 24px; margin-bottom: 18px; }
 .mega-intro .text-link { color: #fff; border-bottom: 1px solid rgb(255 255 255 / 45%); padding-bottom: 4px; align-self: flex-start; }
 
 .mega-links {

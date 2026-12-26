@@ -14,8 +14,8 @@ class WorkController extends Controller
         $projects = config('projects_data');
         $site = config('site');
 
-        $title = 'Portfolio & Case Studies — Live Websites, SaaS & Automation | NeuraCraft';
-        $description = 'Browse real client websites, Laravel & Next.js SaaS platforms, Python quant & Telegram automation tools, and open-source GitHub repositories built by NeuraCraft & Kamar Alam Khan.';
+        $title = 'Web Development & SaaS Portfolio | NeuraCraft';
+        $description = 'Explore 26+ live websites, SaaS portals, and custom business automation builds by NeuraCraft & Kamar Alam Khan. View case studies & live work.';
 
         SEOMeta::setTitle($title);
         SEOMeta::setDescription($description);
@@ -23,17 +23,30 @@ class WorkController extends Controller
 
         OpenGraph::setTitle($title);
         OpenGraph::setDescription($description);
+        OpenGraph::setType('website');
         OpenGraph::setUrl(route('work'));
         OpenGraph::setSiteName($site['name']);
+        OpenGraph::addImage(asset('images/projects/tabish-sarosh.webp'));
 
         TwitterCard::setType('summary_large_image');
         TwitterCard::setTitle($title);
         TwitterCard::setDescription($description);
+        TwitterCard::setImage(asset('images/projects/tabish-sarosh.webp'));
 
         JsonLd::setType('CollectionPage');
-        JsonLd::setTitle('NeuraCraft Work & Case Studies');
+        JsonLd::setTitle($title);
         JsonLd::setDescription($description);
         JsonLd::setUrl(route('work'));
+        JsonLd::addValue('mainEntity', [
+            '@type'           => 'ItemList',
+            'numberOfItems'   => count($projects),
+            'itemListElement' => collect($projects)->take(12)->values()->map(fn ($p, $i) => [
+                '@type'    => 'ListItem',
+                'position' => $i + 1,
+                'name'     => $p['title'],
+                'url'      => route('work.show', $p['slug']),
+            ])->all(),
+        ]);
 
         return view('pages.work', compact('projects', 'site'));
     }
@@ -66,13 +79,13 @@ class WorkController extends Controller
         OpenGraph::setDescription($description);
         OpenGraph::setUrl(route('work.show', $slug));
         OpenGraph::setSiteName($site['name']);
-        if (!empty($project['thumbnail'])) {
-            OpenGraph::addImage(asset($project['thumbnail']));
-        }
+        $ogImg = !empty($project['thumbnail']) ? asset($project['thumbnail']) : asset('images/projects/cxdynamiq.webp');
+        OpenGraph::addImage($ogImg);
 
         TwitterCard::setType('summary_large_image');
         TwitterCard::setTitle($title);
         TwitterCard::setDescription($description);
+        TwitterCard::setImage($ogImg);
 
         JsonLd::setType('CreativeWork');
         JsonLd::setTitle($project['title']);

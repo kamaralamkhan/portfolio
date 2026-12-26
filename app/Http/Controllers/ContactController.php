@@ -9,14 +9,15 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Artesaos\SEOTools\Facades\SEOMeta;
 use Artesaos\SEOTools\Facades\OpenGraph;
+use Artesaos\SEOTools\Facades\TwitterCard;
 
 class ContactController extends Controller
 {
     public function show()
     {
         $site = config('site');
-        $title = 'Start a Project — Contact NeuraCraft | 4-Hour Response';
-        $description = 'Share your website, SaaS, automation, or SEO brief with NeuraCraft. Direct WhatsApp, phone, email, and project scoping with a 4-hour response guarantee.';
+        $title = 'Hire Our Web & Business Solutions Agency | NeuraCraft';
+        $description = 'Discuss your website development, custom SaaS, or business automation project with NeuraCraft. Direct response within 4 hours via WhatsApp or form.';
 
         SEOMeta::setTitle($title);
         SEOMeta::setDescription($description);
@@ -24,8 +25,15 @@ class ContactController extends Controller
 
         OpenGraph::setTitle($title);
         OpenGraph::setDescription($description);
+        OpenGraph::setType('website');
         OpenGraph::setUrl(route('contact'));
         OpenGraph::setSiteName($site['name']);
+        OpenGraph::addImage(asset('images/projects/cxdynamiq.webp'));
+
+        TwitterCard::setType('summary_large_image');
+        TwitterCard::setTitle($title);
+        TwitterCard::setDescription($description);
+        TwitterCard::setImage(asset('images/projects/cxdynamiq.webp'));
 
         return view('pages.contact', [
             'site'     => $site,

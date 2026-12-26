@@ -7,6 +7,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   {!! SEOMeta::generate() !!}
   {!! OpenGraph::generate() !!}
   {!! Twitter::generate() !!}
@@ -42,7 +43,7 @@
       --theme-shadow-hover: {{ $theme['shadow_hover'] }};
     }
   </style>
-  <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=20261226-8">
+  <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=20261226-9">
   @stack('head')
 </head>
 <body>
@@ -92,7 +93,7 @@
       <div class="mega-intro">
         <div>
           <span class="section-label">Engineering &amp; Growth</span>
-          <h2>One focused team. Every layer connected.</h2>
+          <p class="mega-title">One focused team. Every layer connected.</p>
         </div>
         <a class="text-link" href="{{ route('services') }}">All services <x-icon name="arrow-up-right" /></a>
       </div>
@@ -111,7 +112,7 @@
       <div class="mega-intro">
         <div>
           <span class="section-label">Proven Ship Record</span>
-          <h2>Live websites, SaaS portals &amp; Python bots.</h2>
+          <p class="mega-title">Live websites, SaaS portals &amp; Python bots.</p>
         </div>
         <a class="text-link" href="{{ route('work') }}">View all {{ count(config('projects_data')) }} projects <x-icon name="arrow-up-right" /></a>
       </div>

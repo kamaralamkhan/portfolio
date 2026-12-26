@@ -15,17 +15,17 @@ class HomeController extends Controller
         $services = config('services_data');
         $projects = config('projects_data');
 
-        $title = 'NeuraCraft — Digital Agency & Full-Stack Studio | Web, SaaS & AI Automation';
-        $description = 'NeuraCraft (led by Kamar Alam Khan) builds high-converting websites, Laravel & Next.js SaaS platforms, Python/AI automations, and technical SEO systems. 7-day starter launch from ₹14,999.';
+        $title = 'Website Development & Custom Business Solutions | NeuraCraft';
+        $description = 'Custom website development, Laravel & Next.js SaaS, and business automation agency in India. Launch in 7 days from ₹14,999. Request a scope.';
 
         SEOMeta::setTitle($title);
         SEOMeta::setDescription($description);
         SEOMeta::addKeyword([
-            'digital agency India',
+            'website development agency India',
+            'custom business solutions India',
             'web development agency Delhi',
-            'Laravel agency India',
-            'SaaS development agency',
-            'Python automation developer',
+            'Laravel SaaS development agency',
+            'business process automation India',
             '7 day website development India',
             'Kamar Alam Khan',
             'NeuraCraft',

@@ -14,8 +14,8 @@ class PageController extends Controller
     public function about()
     {
         $site = config('site');
-        $title = 'About NeuraCraft & Kamar Alam Khan — Full-Stack Agency Studio';
-        $description = 'Meet Kamar Alam Khan, Founder & Principal Architect at NeuraCraft. Explore experience across Tabish Sarosh & Associates, Onelogica, IBM, certifications, GitHub, and LinkedIn.';
+        $title = 'About NeuraCraft & Kamar Alam Khan | Web & SaaS Agency';
+        $description = 'Meet Kamar Alam Khan & NeuraCraft—IIT NPTEL, IBM & HackerRank certified full-stack engineers building websites and custom business software.';
 
         SEOMeta::setTitle($title);
         SEOMeta::setDescription($description);
@@ -23,12 +23,15 @@ class PageController extends Controller
 
         OpenGraph::setTitle($title);
         OpenGraph::setDescription($description);
+        OpenGraph::setType('website');
         OpenGraph::setUrl(route('about'));
         OpenGraph::setSiteName($site['name']);
+        OpenGraph::addImage(asset('images/projects/kamar-portfolio.webp'));
 
         TwitterCard::setType('summary_large_image');
         TwitterCard::setTitle($title);
         TwitterCard::setDescription($description);
+        TwitterCard::setImage(asset('images/projects/kamar-portfolio.webp'));
 
         JsonLd::setType('ProfilePage');
         JsonLd::setTitle($title);
@@ -52,8 +55,8 @@ class PageController extends Controller
     public function pricing()
     {
         $site = config('site');
-        $title = 'Transparent India Pricing & 7-Day Starter Packages | NeuraCraft';
-        $description = 'Clear project packages starting at ₹14,999 with 7-day express delivery for Starter websites, ₹34,999 Growth builds, ₹64,999 Business platforms, and custom SaaS/AI.';
+        $title = 'Website Development Pricing India (7 Days) | NeuraCraft';
+        $description = 'Transparent website development packages in India starting at ₹14,999 with 7-day delivery, plus Growth, E-Commerce & custom business solutions.';
 
         SEOMeta::setTitle($title);
         SEOMeta::setDescription($description);
@@ -61,8 +64,15 @@ class PageController extends Controller
 
         OpenGraph::setTitle($title);
         OpenGraph::setDescription($description);
+        OpenGraph::setType('website');
         OpenGraph::setUrl(route('pricing'));
         OpenGraph::setSiteName($site['name']);
+        OpenGraph::addImage(asset('images/projects/cxdynamiq.webp'));
+
+        TwitterCard::setType('summary_large_image');
+        TwitterCard::setTitle($title);
+        TwitterCard::setDescription($description);
+        TwitterCard::setImage(asset('images/projects/cxdynamiq.webp'));
 
         JsonLd::setType('WebPage');
         JsonLd::setTitle($title);
@@ -129,5 +139,45 @@ class PageController extends Controller
         ];
 
         return response(implode("\n", $lines) . "\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+    }
+
+    public function llms()
+    {
+        $site = config('site');
+        $services = collect(config('services_data'))
+            ->map(fn ($s) => "- [{$s['title']}](" . route('service.show', $s['slug']) . "): {$s['summary']}")
+            ->implode("\n");
+        $projects = collect(config('projects_data'))
+            ->take(15)
+            ->map(fn ($p) => "- [{$p['title']}](" . route('work.show', $p['slug']) . "): {$p['summary']}")
+            ->implode("\n");
+
+        $content = <<<TXT
+# {$site['name']} — Website Development & Custom Business Solutions
+
+> {$site['description']}
+
+- Website: https://neuracraftagency.online/
+- Founder: {$site['founder']['name']} ({$site['founder']['role']})
+- Location: {$site['location']}
+- Email: {$site['contact']['email']} | {$site['contact']['personal_email']}
+- Phone / WhatsApp: {$site['contact']['phone']}
+- GitHub: {$site['social']['github']}
+- LinkedIn: {$site['social']['linkedin']}
+
+## Core Services
+{$services}
+
+## India Pricing
+- Starter (7-Day Express Launch): ₹14,999
+- Growth (Multi-page + CMS + SEO): ₹34,999
+- Business & E-Commerce (Custom Web App / Razorpay + Stripe): ₹64,999
+- SaaS & AI Automation: Custom Proposal
+
+## Selected Shipped Projects
+{$projects}
+TXT;
+
+        return response($content . "\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }
 }
