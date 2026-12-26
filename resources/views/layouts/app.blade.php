@@ -42,7 +42,7 @@
       --theme-shadow-hover: {{ $theme['shadow_hover'] }};
     }
   </style>
-  <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=20261226-7">
+  <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=20261226-8">
   @stack('head')
 </head>
 <body>
