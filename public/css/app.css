@@ -395,10 +395,7 @@ p { color: var(--color-muted); }
 }
 .hero h1 { margin-bottom: 20px; text-wrap: balance; }
 .hero-highlight {
-  background: linear-gradient(120deg, var(--color-primary), var(--color-secondary));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-primary);
 }
 .hero-copy > p {
   max-width: 505px;
@@ -1044,11 +1041,10 @@ p { color: var(--color-muted); }
   flex-direction: column;
   padding: 26px;
   border: 1px solid var(--color-border);
-  border-top: 4px solid var(--color-primary);
   border-radius: 20px;
   background: var(--color-surface);
   box-shadow: var(--theme-shadow);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 .package-card.is-featured {
   border-color: var(--color-primary);
@@ -1243,10 +1239,9 @@ p { color: var(--color-muted); }
 
 .enquiry-form {
   padding: 32px;
-  border: 1px solid var(--color-border);
-  border-top: 4px solid var(--color-primary);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 22%, var(--color-border));
   border-radius: 22px;
-  background: var(--color-surface);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-primary-light) 45%, #fff), var(--color-surface) 28%);
   box-shadow: var(--theme-shadow);
 }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }

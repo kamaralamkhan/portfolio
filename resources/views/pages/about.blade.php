@@ -50,7 +50,7 @@
       </div>
 
       <aside class="detail-sidebar">
-        <div class="detail-card" style="border-top:4px solid var(--color-primary);">
+        <div class="detail-card" style="border-color:color-mix(in srgb, var(--color-primary) 28%, var(--color-border));">
           <h2 style="font-size:20px;margin-bottom:14px;">Verified Certifications</h2>
           <ul class="work-points" style="gap:10px;margin-bottom:22px;">
             @foreach($site['founder']['certifications'] as $cert)
