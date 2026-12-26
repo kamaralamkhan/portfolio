@@ -1,0 +1,12 @@
+/vendor/
+/node_modules/
+/public/hot
+/public/storage
+/storage/*.key
+.env
+.phpunit.result.cache
+database/*.sqlite
+database/*.sqlite-journal
+_*.png
+_*.html
+_*.js
