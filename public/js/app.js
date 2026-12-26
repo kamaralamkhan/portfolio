@@ -60,22 +60,65 @@
     mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => closeMenus(false)));
   }
 
-  // ── 3. Interactive 3-Mode Hero Stage & Subtle 3D Tilt ─────────────────────
+  // ── 3. Interactive Live-Work Hero Showcase & Subtle 3D Tilt ───────────────
   const heroStageWrap = document.querySelector('[data-hero-stage]');
+  const heroImg = document.getElementById('hero-stage-img');
+  const heroUrl = document.getElementById('hero-stage-url');
+  const heroBadge = document.getElementById('hero-stage-badge');
+  const heroTitle = document.getElementById('hero-stage-title');
   const heroCaption = document.getElementById('hero-stage-caption');
-  const modeCaptions = {
-    design: 'Editorial UI systems built to convert.',
-    build: 'Full-stack Laravel, Next.js & SaaS engineering.',
-    intelligence: 'Python bots, scrapers & AI workflows.'
+  const heroTags = document.getElementById('hero-stage-tags');
+  const heroLink = document.getElementById('hero-stage-link');
+
+  const showcaseSlides = {
+    web: {
+      img: '/images/projects/tabish-sarosh.webp',
+      url: 'tabishsaroshassociates.org',
+      badge: 'Live Production',
+      title: 'Tabish Sarosh & Associates',
+      caption: 'Next.js SSR · Headless CMS · 100/100 Technical SEO',
+      tags: ['Next.js', 'MySQL CMS', 'RankSEO'],
+      href: '/work/tabish-sarosh-associates'
+    },
+    saas: {
+      img: '/images/projects/cxdynamiq.webp',
+      url: 'yogabookretreats.com · cxdynamiq',
+      badge: 'SaaS & Marketplaces',
+      title: 'CXdynamIQ & YogaBookRetreats',
+      caption: 'Multi-portal SaaS · Razorpay + Stripe · Omnichannel AI',
+      tags: ['Laravel 13', 'Next.js', 'Razorpay + Stripe'],
+      href: '/work/cxdynamiq'
+    },
+    automation: {
+      img: '/images/projects/b2win.webp',
+      url: 'b2win.space · python-quant',
+      badge: 'Bots & Automation',
+      title: 'B2Win Odds Monitor & AI Bots',
+      caption: 'Chrome Extension Feeder · Python Quant · Telegram Alerts',
+      tags: ['Python', 'Chrome Ext', 'Telegram API'],
+      href: '/work/b2win-betfair'
+    }
   };
 
   if (heroStageWrap) {
     heroStageWrap.querySelectorAll('[data-hero-mode]').forEach(btn => {
       btn.addEventListener('click', () => {
         const mode = btn.dataset.heroMode;
+        const slide = showcaseSlides[mode];
+        if (!slide) return;
         heroStageWrap.setAttribute('data-mode', mode);
         heroStageWrap.querySelectorAll('[data-hero-mode]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-        if (heroCaption && modeCaptions[mode]) heroCaption.textContent = modeCaptions[mode];
+        if (heroImg) {
+          heroImg.style.opacity = '0.35';
+          heroImg.src = slide.img;
+          heroImg.onload = () => { heroImg.style.opacity = '1'; };
+        }
+        if (heroUrl) heroUrl.textContent = slide.url;
+        if (heroBadge) heroBadge.textContent = slide.badge;
+        if (heroTitle) heroTitle.textContent = slide.title;
+        if (heroCaption) heroCaption.textContent = slide.caption;
+        if (heroLink) heroLink.href = slide.href;
+        if (heroTags) heroTags.innerHTML = slide.tags.map(t => `<span>${t}</span>`).join('');
       });
     });
   }

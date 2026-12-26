@@ -1,92 +1,92 @@
 @extends('layouts.app')
 
 @section('content')
-  {{-- 1. HERO (Vovty-inspired Light Editorial + Interactive 3-Mode Stage) --}}
-  <section class="hero container" aria-labelledby="hero-heading">
-    <div class="hero-copy">
-      <div class="intro-pill">
-        <span class="intro-rule" aria-hidden="true"></span>
-        <span>Design · Full-Stack Engineering · Applied AI</span>
-      </div>
-
-      <h1 id="hero-heading">Websites that convert. Software &amp; AI that scale.</h1>
-
-      <p>
-        NeuraCraft is a Delhi-based digital agency &amp; engineering studio led by <strong>Kamar Alam Khan</strong>. We ship high-converting websites, Laravel &amp; Next.js SaaS platforms, Python/Telegram automations, and RankSEO systems—from 7-day starter launches to multi-portal marketplaces.
-      </p>
-
-      <div class="hero-actions">
-        <a href="{{ route('contact') }}" class="button">
-          Start a Project <x-icon name="arrow-up-right" />
-        </a>
-        <a href="#work" class="text-link">
-          Explore {{ count($projects) }} real projects <x-icon name="arrow-right" />
-        </a>
-      </div>
-
-      <div class="hero-meta">
-        <span><x-icon name="globe" /> Delhi roots · 6+ countries served</span>
-        <span><x-icon name="check" /> 7-day starter launch from ₹14,999</span>
-        <span><x-icon name="code" /> Laravel · Next.js · Python</span>
-      </div>
-    </div>
-
-    <div class="tech-hero" data-hero-stage data-mode="build">
-      <div class="tech-stage" data-tilt>
-        <div class="tech-topline">
-          <span>NeuraCraft / Digital Engineering</span>
-          <span class="tech-cross" aria-hidden="true">+</span>
+  {{-- 1. HERO (NeuraCraft Interactive Live-Work Studio Stage) --}}
+  <section class="hero-band" aria-labelledby="hero-heading">
+    <div class="hero container">
+      <div class="hero-copy">
+        <div class="intro-pill">
+          <span class="intro-dot" aria-hidden="true"></span>
+          <span>NeuraCraft Studio · Led by Kamar Alam Khan</span>
         </div>
 
-        <svg class="tech-sculpture" viewBox="0 0 560 400" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="nc-left" x1="120" y1="80" x2="300" y2="330" gradientUnits="userSpaceOnUse">
-              <stop stop-color="var(--color-accent)"/><stop offset="1" stop-color="var(--color-heading)"/>
-            </linearGradient>
-            <linearGradient id="nc-right" x1="420" y1="70" x2="250" y2="330" gradientUnits="userSpaceOnUse">
-              <stop stop-color="var(--color-primary)"/><stop offset=".6" stop-color="var(--color-secondary)"/><stop offset="1" stop-color="var(--color-heading)"/>
-            </linearGradient>
-          </defs>
-          <g class="hero-circuit" stroke="var(--color-primary)" stroke-opacity=".22">
-            <path d="M25 145h85l55 55M535 145h-85l-55 55M70 320h95l45-45M490 320H395l-45-45M280 20v55"/>
-            <circle cx="25" cy="145" r="4"/><circle cx="535" cy="145" r="4"/>
-            <circle cx="70" cy="320" r="4"/><circle cx="490" cy="320" r="4"/><circle cx="280" cy="20" r="4"/>
-          </g>
-          <g class="hero-orbits" stroke="var(--color-primary)" stroke-opacity=".18">
-            <ellipse cx="280" cy="215" rx="205" ry="96" transform="rotate(-22 280 215)"/>
-            <ellipse cx="280" cy="215" rx="205" ry="96" transform="rotate(22 280 215)"/>
-            <path d="M85 215h390M280 55v320" stroke-dasharray="3 8"/>
-          </g>
-          <g class="hero-neural" stroke="var(--color-secondary)" stroke-width="1.6">
-            <path d="m125 110 155 72 155-72M125 110l18 185 137-105 137 105 18-185M143 295h274M280 182v170"/>
-            <g fill="var(--color-accent)">
-              <circle cx="125" cy="110" r="5"/><circle cx="435" cy="110" r="5"/>
-              <circle cx="143" cy="295" r="5"/><circle cx="417" cy="295" r="5"/><circle cx="280" cy="352" r="5"/>
-            </g>
-          </g>
-          <g class="hero-v">
-            <path d="M165 88h58l115 162V88h54v234h-56L219 160v162h-54V88Z" fill="url(#nc-right)"/>
-            <path d="M165 88h58l115 162-28 42L165 88Z" fill="url(#nc-left)" opacity=".88"/>
-          </g>
-          <g class="hero-design-guides" stroke="var(--color-primary)" stroke-width="1">
-            <rect x="125" y="65" width="310" height="275" stroke-dasharray="4 5"/>
-            <g fill="#fff"><rect x="121" y="61" width="8" height="8"/><rect x="431" y="61" width="8" height="8"/><rect x="121" y="336" width="8" height="8"/><rect x="431" y="336" width="8" height="8"/></g>
-          </g>
-        </svg>
+        <h1 id="hero-heading">Websites that convert.<br><span class="hero-highlight">SaaS &amp; AI</span> that scale.</h1>
 
-        <div class="tech-float float-left"><x-icon name="code" /><span>Laravel · Next.js · Python</span></div>
-        <div class="tech-float float-right"><x-icon name="spark" /><span>100% Real Shipped Work</span></div>
+        <p>
+          We engineer high-converting websites, multi-portal Laravel &amp; Next.js SaaS platforms, Python/Telegram automations, and RankSEO architectures—built for founders across India and 6+ countries.
+        </p>
 
-        <div class="tech-stage-caption" aria-live="polite">
-          <span id="hero-stage-caption">Full-stack Laravel, Next.js &amp; SaaS engineering.</span>
-          <span aria-hidden="true">↗</span>
+        <div class="hero-actions">
+          <a href="{{ route('contact') }}" class="button">
+            Start a Project <x-icon name="arrow-up-right" />
+          </a>
+          <a href="#work" class="button button-outline">
+            Explore {{ count($projects) }} Live Builds <x-icon name="arrow-right" />
+          </a>
+        </div>
+
+        <div class="hero-metrics-bar">
+          <div class="hero-metric-item">
+            <strong>7 Days</strong>
+            <span>Starter launch (₹14,999)</span>
+          </div>
+          <div class="hero-metric-item">
+            <strong>{{ count($projects) }}+</strong>
+            <span>Web, SaaS &amp; Python builds</span>
+          </div>
+          <div class="hero-metric-item">
+            <strong>4 Hours</strong>
+            <span>Direct engineering reply</span>
+          </div>
         </div>
       </div>
 
-      <div class="hero-controls" role="group" aria-label="Explore engineering modes">
-        <button type="button" data-hero-mode="design" aria-pressed="false">01 Design &amp; Web</button>
-        <button type="button" data-hero-mode="build" aria-pressed="true">02 SaaS &amp; Systems</button>
-        <button type="button" data-hero-mode="intelligence" aria-pressed="false">03 AI &amp; Bots</button>
+      <div class="hero-showcase" data-hero-stage data-mode="web">
+        <div class="showcase-frame" data-tilt>
+          <div class="showcase-chrome">
+            <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="chrome-url" id="hero-stage-url">tabishsaroshassociates.org</span>
+            <span class="chrome-pill" id="hero-stage-badge">Live Production</span>
+          </div>
+
+          <div class="showcase-viewport">
+            <img
+              id="hero-stage-img"
+              src="{{ asset('images/projects/tabish-sarosh.webp') }}"
+              alt="Featured client project preview built by NeuraCraft"
+              width="960"
+              height="600"
+              fetchpriority="high"
+            >
+            <div class="showcase-overlay-card">
+              <strong id="hero-stage-title">Tabish Sarosh &amp; Associates</strong>
+              <span id="hero-stage-caption">Next.js SSR · Headless CMS · 100/100 Technical SEO</span>
+            </div>
+          </div>
+
+          <div class="showcase-footer">
+            <div class="showcase-tags" id="hero-stage-tags">
+              <span>Next.js</span><span>MySQL CMS</span><span>RankSEO</span>
+            </div>
+            <a id="hero-stage-link" href="{{ route('work.show', 'tabish-sarosh-associates') }}" class="text-link" style="font-size:12px;">
+              Inspect case study <x-icon name="arrow-up-right" />
+            </a>
+          </div>
+        </div>
+
+        <div class="showcase-float float-top-right">
+          <x-icon name="spark" />
+          <div>
+            <strong>Laravel 13 + Next.js</strong>
+            <span>Zero template bloat</span>
+          </div>
+        </div>
+
+        <div class="hero-controls" role="group" aria-label="Switch featured project discipline">
+          <button type="button" data-hero-mode="web" aria-pressed="true">01 Web &amp; Legal</button>
+          <button type="button" data-hero-mode="saas" aria-pressed="false">02 SaaS &amp; CX</button>
+          <button type="button" data-hero-mode="automation" aria-pressed="false">03 AI &amp; Bots</button>
+        </div>
       </div>
     </div>
   </section>
@@ -199,7 +199,7 @@
   </section>
 
   {{-- 6. COMPLETE PORTFOLIO & CASE STUDIES (With Real WebP Thumbnails) --}}
-  <section class="section" id="work" aria-labelledby="work-heading">
+  <section class="section section-work-tint" id="work" aria-labelledby="work-heading">
     <div class="container">
       <div class="section-heading reveal">
         <div>
