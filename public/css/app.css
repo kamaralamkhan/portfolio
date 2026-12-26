@@ -405,8 +405,150 @@ p { color: var(--color-muted); }
   margin-bottom: 28px;
 }
 .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+/* ─── Connect With Me Radial Dialer ─────────────────────────────────────── */
+.hero-dialer-row {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+}
+.connect-dialer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  z-index: 25;
+}
+/* Invisible hover zone bridge when active so cursor travel to nodes never drops hover */
+.connect-dialer::before {
+  content: '';
+  position: absolute;
+  inset: -78px -320px -78px -12px;
+  pointer-events: none;
+}
+.connect-dialer:hover::before,
+.connect-dialer.is-open::before {
+  pointer-events: auto;
+}
+.dialer-trigger {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 18px 9px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: #fff;
+  box-shadow: 0 8px 22px rgb(15 23 42 / 7%);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.connect-dialer:hover .dialer-trigger,
+.connect-dialer.is-open .dialer-trigger {
+  border-color: var(--color-primary);
+  box-shadow: 0 12px 28px rgb(36 93 235 / 16%);
+}
+.dialer-hub-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary-dark), var(--color-secondary));
+  color: #fff;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.dialer-hub-icon svg { width: 16px; height: 16px; }
+.connect-dialer:hover .dialer-hub-icon,
+.connect-dialer:focus-within .dialer-hub-icon,
+.connect-dialer.is-open .dialer-hub-icon {
+  transform: rotate(45deg) scale(1.06);
+}
+.dialer-text { text-align: left; }
+.dialer-text strong { display: block; font-size: 13px; font-weight: 700; color: var(--color-heading); line-height: 1.2; }
+.dialer-text small { display: block; font-size: 10px; color: var(--color-muted); }
+
+.dialer-orbit {
+  position: absolute;
+  left: calc(100% + 14px);
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.dialer-arc {
+  position: absolute;
+  left: -34px;
+  top: -76px;
+  width: 170px;
+  height: 152px;
+  border-radius: 0 120px 120px 0;
+  border: 1.5px dashed color-mix(in srgb, var(--color-primary) 28%, transparent);
+  border-left: 0;
+  opacity: 0;
+  transform: scale(0.65);
+  transform-origin: left center;
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.connect-dialer:hover .dialer-arc,
+.connect-dialer:focus-within .dialer-arc,
+.connect-dialer.is-open .dialer-arc {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.dialer-node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px 6px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: rgb(255 255 255 / 96%);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px rgb(15 23 42 / 11%);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-20px, -50%) scale(0.45);
+  transition:
+    transform 0.46s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0ms),
+    opacity 0.25s ease var(--delay, 0ms),
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.connect-dialer:hover .dialer-node,
+.connect-dialer:focus-within .dialer-node,
+.connect-dialer.is-open .dialer-node {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(var(--tx, 0px), calc(-50% + var(--ty, 0px))) scale(1);
+}
+.node-circle {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #fff;
+  flex-shrink: 0;
+}
+.node-circle svg { width: 14px; height: 14px; }
+.node-label { font-size: 12px; font-weight: 600; color: var(--color-heading); }
+
+.node-linkedin .node-circle { background: #0A66C2; }
+.node-github .node-circle { background: #0F172A; }
+.node-whatsapp .node-circle { background: #16A34A; }
+.node-email .node-circle { background: var(--color-primary); }
+
+.dialer-node:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 14px 30px rgb(36 93 235 / 18%);
+}
 .hero-metrics-bar {
-  margin-top: 34px;
+  margin-top: 44px;
   padding-top: 24px;
   border-top: 1px solid var(--color-border);
   display: grid;
@@ -1389,6 +1531,30 @@ p { color: var(--color-muted); }
   }
   .float-left, .float-right, .showcase-float { display: none; }
   .hero-metrics-bar { grid-template-columns: 1fr; gap: 12px; }
+  .connect-dialer { flex-direction: column; align-items: flex-start; width: 100%; }
+  .connect-dialer::before, .dialer-arc { display: none; }
+  .dialer-orbit {
+    position: static;
+    width: 100%;
+    height: auto;
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+    pointer-events: auto;
+  }
+  .connect-dialer.is-open .dialer-orbit,
+  .connect-dialer:focus-within .dialer-orbit {
+    display: grid;
+  }
+  .dialer-node {
+    position: static;
+    transform: none !important;
+    opacity: 1;
+    pointer-events: auto;
+    white-space: normal;
+  }
+  .node-label { font-size: 11px; overflow-wrap: anywhere; }
   .cta-inner { padding: 30px 24px; }
   .enquiry-form, .founder-card { padding: 22px; }
 }

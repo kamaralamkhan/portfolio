@@ -139,6 +139,31 @@
     });
   });
 
+  // ── 3b. Connect With Me Radial Dialer (Hover + Click/Tap Accessible) ──────
+  document.querySelectorAll('[data-radial-dialer]').forEach(dialer => {
+    const toggle = dialer.querySelector('[data-radial-toggle]');
+    if (!toggle) return;
+    toggle.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = !dialer.classList.contains('is-open');
+      dialer.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', e => {
+      if (!dialer.contains(e.target) && dialer.classList.contains('is-open')) {
+        dialer.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && dialer.classList.contains('is-open')) {
+        dialer.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
+  });
+
   // ── 4. Portfolio Category Filter Tabs ─────────────────────────────────────
   document.querySelectorAll('[data-filter-group]').forEach(group => {
     const scope = group.closest('section') || document;

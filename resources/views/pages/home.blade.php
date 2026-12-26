@@ -25,6 +25,10 @@
           </a>
         </div>
 
+        <div class="hero-dialer-row">
+          <x-connect-dialer />
+        </div>
+
         <div class="hero-metrics-bar">
           <div class="hero-metric-item">
             <strong>7 Days</strong>

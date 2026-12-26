@@ -15,6 +15,7 @@
             <div>
               <strong>Email</strong>
               <a href="mailto:{{ $site['contact']['email'] }}">{{ $site['contact']['email'] }}</a>
+              <span style="display:block;font-size:12px;color:var(--color-muted);">Direct: <a href="mailto:{{ $site['contact']['personal_email'] }}" style="font-weight:600;">{{ $site['contact']['personal_email'] }}</a></span>
             </div>
           </div>
           <div class="contact-row">

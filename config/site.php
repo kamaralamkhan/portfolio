@@ -12,7 +12,7 @@ return [
 
     'contact' => [
         'email'            => 'hello@neuracraftagency.online',
-        'personal_email'   => 'kamaralamkhan@gmail.com',
+        'personal_email'   => 'khankamaralam@gmail.com',
         'phone'            => '+91 87001 94787',
         'phone_raw'        => '+918700194787',
         'whatsapp_number'  => '918700194787',
