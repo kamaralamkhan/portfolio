@@ -48,6 +48,7 @@ class HomeController extends Controller
         JsonLd::setTitle($site['name']);
         JsonLd::setDescription($site['description']);
         JsonLd::setUrl(url('/'));
+        JsonLd::addValue('logo', asset('logo-512.png'));
         JsonLd::addValue('alternateName', $site['legal_name']);
         JsonLd::addValue('email', $site['contact']['email']);
         JsonLd::addValue('telephone', $site['contact']['phone_raw']);

@@ -13,7 +13,10 @@
   {!! Twitter::generate() !!}
   {!! JsonLd::generate() !!}
   @stack('schema')
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23245DEB'/><path d='M17 5L7 18h8l-2 9 12-14h-8l2-8z' fill='%23fff'/></svg>">
+  <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=20261227">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=20261227">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}?v=20261227">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=20261227">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -43,7 +46,7 @@
       --theme-shadow-hover: {{ $theme['shadow_hover'] }};
     }
   </style>
-  <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=20261226-9">
+  <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=20261227">
   @stack('head')
 </head>
 <body>
@@ -53,8 +56,8 @@
   <header class="island-wrap">
     <div class="island">
       <a class="wordmark" href="{{ route('home') }}" aria-label="{{ $site['name'] }} home">
-        <span class="brand-symbol" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 10-12h-7l1-8z"/></svg>
+        <span class="brand-symbol-svg" aria-hidden="true">
+          <x-brand-logo :size="36" uid="hdr" />
         </span>
         <span>NeuraCraft<span class="wordmark-dot">.</span></span>
       </a>
@@ -170,8 +173,8 @@
       <div class="footer-top">
         <div>
           <a class="wordmark" href="{{ route('home') }}">
-            <span class="brand-symbol" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 10-12h-7l1-8z"/></svg>
+            <span class="brand-symbol-svg" aria-hidden="true">
+              <x-brand-logo :size="36" uid="ftr" />
             </span>
             <span>NeuraCraft<span class="wordmark-dot">.</span></span>
           </a>

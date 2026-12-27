@@ -190,16 +190,15 @@ p { color: var(--color-muted); }
   letter-spacing: -0.05em;
   color: var(--color-heading);
 }
-.brand-symbol {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
+.brand-symbol-svg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--color-heading), var(--color-primary));
-  color: #fff;
+  box-shadow: 0 6px 14px rgb(23 63 174 / 22%);
 }
-.brand-symbol svg { width: 18px; height: 18px; }
+.brand-symbol-svg svg { display: block; }
 .wordmark-dot { color: var(--color-primary); }
 
 .desktop-nav { display: flex; align-items: center; gap: 4px; }
